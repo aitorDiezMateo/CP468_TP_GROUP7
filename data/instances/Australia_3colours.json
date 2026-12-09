@@ -1,0 +1,1 @@
+{"regions":["WA","NT","SA","Q","NSW","V","T"],"colors":["Red","Green","Blue"],"edges":[["WA","NT"],["WA","SA"],["NT","SA"],["NT","Q"],["SA","Q"],["SA","NSW"],["SA","V"],["Q","NSW"],["NSW","V"]]}

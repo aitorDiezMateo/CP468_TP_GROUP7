@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Colouring CSP</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px auto; padding: 0 16px; max-width: 1000px; background: #f5f7fa; color: #172033; }
+  h1 { text-align: center; margin-bottom: 4px; }
+  #subtitle { text-align: center; margin: 0 0 16px; color: #52607a; }
+  #map-container { background: #eaf2f8; border-radius: 12px; overflow: hidden; }
+  #map { display: block; margin: 0 auto; }
+  .region { stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 0.35s; }
+  .region:hover { stroke: #172033; }
+  .region.active { stroke: #172033; stroke-width: 3; }
+  .context { fill: #dfe5ee; }
+  .label { font-weight: bold; fill: #172033; text-anchor: middle; dominant-baseline: middle; pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,0.75); }
+  #controls { text-align: center; margin: 16px 0 8px; }
+  button, select { padding: 10px 16px; margin: 4px; cursor: pointer; border: 1px solid #b8c2d4; border-radius: 6px; background: #fff; font-size: 14px; }
+  button:hover { background: #eef2f8; }
+  #status { font-weight: bold; text-align: center; min-height: 1.4em; }
+  #counter, #summary { text-align: center; margin: 4px 0; color: #52607a; }
+  #legend { text-align: center; margin: 8px 0; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin: 0 4px 0 12px; border: 1px solid #0003; }
+  #log { max-height: 180px; overflow-y: auto; background: #fff; border-radius: 8px; padding: 8px 12px; font-family: Consolas, monospace; font-size: 13px; margin-top: 12px; }
+  #log div.backtrack { color: #b3261e; }
+  #warn { color: #b3261e; text-align: center; }
+  #tooltip { position: fixed; display: none; background: #172033; color: #fff; padding: 6px 9px; border-radius: 6px; pointer-events: none; z-index: 10; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1 id="title">Map Colouring CSP</h1>
+<p id="subtitle"></p>
+
+<div id="map-container"><svg id="map" role="img" aria-label="Map being coloured by the CSP solver"></svg></div>
+
+<div id="controls">
+  <button id="play">Play</button>
+  <button id="pause">Pause</button>
+  <button id="next">Next step</button>
+  <button id="reset">Reset</button>
+  <select id="speed" aria-label="Animation speed">
+    <option value="1">Normal speed</option>
+    <option value="2">2x</option>
+    <option value="5">5x</option>
+    <option value="20">20x</option>
+  </select>
+</div>
+<p id="status">Ready</p>
+<p id="counter"></p>
+<div id="legend"></div>
+<p id="summary"></p>
+<p id="warn"></p>
+<div id="log"></div>
+<div id="tooltip"></div>
+
+<script>
+const DATA = __DATA__;
+const MAP = __GEO__;
+
+const PALETTE = { red: "#e4572e", green: "#59a14f", blue: "#4e79a7", yellow: "#f2c94c", orange: "#f28e2b", purple: "#9c6ade" };
+const EMPTY = "#cbd5e1";
+const SVGNS = "http://www.w3.org/2000/svg";
+
+function colour(name) { return PALETTE[String(name).toLowerCase()] || name; }
+
+const SOLVER_TEXT = {
+  basic: "Basic solver: chronological backtracking with random ordering.",
+  optimized: "Optimized solver: backtracking with MRV ordering and forward checking.",
+  llm: "LLM solver: basic backtracking, guided by an LLM when the search stalls.",
+  "llm-optimized": "LLM solver: MRV and forward checking, guided by an LLM when the search stalls."
+};
+document.getElementById("subtitle").textContent = (SOLVER_TEXT[DATA.solver] || "") + " Neighbouring regions must have different colours.";
+document.title = MAP.title + " Map Colouring CSP";
+document.getElementById("title").textContent = MAP.title + " Map Colouring CSP";
+
+// Equirectangular projection, corrected for latitude so the map is not stretched.
+const K = Math.cos(MAP.lat0 * Math.PI / 180);
+function project(p) { return [p[0] * K, -p[1]]; }
+
+const [vx0, vy0, vx1, vy1] = MAP.view;
+const svg = document.getElementById("map");
+const viewW = (vx1 - vx0) * K;
+const viewH = vy1 - vy0;
+svg.setAttribute("viewBox", [vx0 * K, -vy1, viewW, viewH].join(" "));
+// Size the SVG to the exact aspect ratio of the view so nothing outside the view is ever shown.
+svg.style.aspectRatio = viewW + " / " + viewH;
+svg.style.width = "min(100%, calc(78vh * " + (viewW / viewH) + "))";
+
+const tooltip = document.getElementById("tooltip");
+const pathsByCode = {};   // a region can have several polygons (e.g. Cyprus)
+const labels = [];
+
+for (const f of MAP.features) {
+  const d = f.rings.map(ring => "M" + ring.map(project).map(p => p[0].toFixed(3) + "," + p[1].toFixed(3)).join("L") + "Z").join("");
+  const p = document.createElementNS(SVGNS, "path");
+  p.setAttribute("d", d);
+  p.setAttribute("class", f.code ? "region" : "region context");
+  if (f.code) p.setAttribute("fill", EMPTY);
+  p.addEventListener("mousemove", e => {
+    tooltip.style.display = "block";
+    tooltip.style.left = (e.clientX + 12) + "px";
+    tooltip.style.top = (e.clientY + 12) + "px";
+    tooltip.textContent = f.name + (f.code ? " (" + f.code + ")" : " (not part of the CSP)");
+  });
+  p.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+  svg.appendChild(p);
+  if (f.code) {
+    (pathsByCode[f.code] = pathsByCode[f.code] || []).push(p);
+    if (f.label) labels.push({ code: f.code, pos: project(f.label) });
+  }
+}
+
+const fontSize = (vx1 - vx0) * K / MAP.fontDiv;
+for (const l of labels) {
+  const t = document.createElementNS(SVGNS, "text");
+  t.setAttribute("class", "label");
+  t.setAttribute("x", l.pos[0]);
+  t.setAttribute("y", l.pos[1]);
+  t.setAttribute("font-size", fontSize);
+  t.setAttribute("stroke-width", fontSize / 4);
+  t.textContent = l.code;
+  svg.appendChild(t);
+}
+
+const unknown = DATA.regions.filter(r => !(r in pathsByCode));
+if (unknown.length) {
+  document.getElementById("warn").textContent =
+    "These regions have no polygon on this map and are not drawn: " + unknown.join(", ");
+}
+
+const legend = document.getElementById("legend");
+for (const c of DATA.colors) {
+  const sw = document.createElement("span");
+  sw.className = "swatch";
+  sw.style.background = colour(c);
+  legend.appendChild(sw);
+  legend.appendChild(document.createTextNode(c));
+}
+
+const statusEl = document.getElementById("status");
+const counterEl = document.getElementById("counter");
+const logEl = document.getElementById("log");
+const speedEl = document.getElementById("speed");
+let index = 0, timer = null;
+
+// Long runs (big maps) start faster so the replay does not drag.
+const baseDelay = DATA.events.length > 25 ? 250 : 700;
+function delay() { return baseDelay / Number(speedEl.value); }
+
+function paint(assignment, active) {
+  for (const code in pathsByCode) {
+    for (const p of pathsByCode[code]) {
+      p.setAttribute("fill", assignment[code] ? colour(assignment[code]) : EMPTY);
+      p.classList.toggle("active", code === active);
+    }
+  }
+  counterEl.textContent = "Event " + index + " / " + DATA.events.length;
+}
+
+function stop() { if (timer !== null) clearInterval(timer); timer = null; }
+
+function finish() {
+  stop();
+  for (const code in pathsByCode) for (const p of pathsByCode[code]) p.classList.remove("active");
+  if (DATA.status === "solved") {
+    statusEl.textContent = DATA.valid ? "Solved: all neighbouring regions have different colours" : "Search finished, but the validity check failed";
+  } else {
+    statusEl.textContent = "No solution found (" + DATA.status + (DATA.reason ? ": " + DATA.reason : "") + ")";
+  }
+}
+
+function nextStep() {
+  if (index >= DATA.events.length) { finish(); return; }
+  const ev = DATA.events[index++];
+  paint(ev.assignment || {}, ev.type === "assign" ? ev.region : null);
+  statusEl.textContent = ev.type === "assign"
+    ? "Assign " + ev.color + " to " + ev.region
+    : "Backtrack: undo " + ev.color + " on " + ev.region;
+  const line = document.createElement("div");
+  line.className = ev.type;
+  line.textContent = index + ". " + (ev.type === "assign" ? "assign " : "backtrack ") + ev.region + " = " + ev.color;
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+  if (index >= DATA.events.length) finish();
+}
+
+function play() {
+  if (timer !== null) return;
+  if (index >= DATA.events.length) reset();
+  timer = setInterval(nextStep, delay());
+}
+
+function reset() {
+  stop();
+  index = 0;
+  logEl.innerHTML = "";
+  statusEl.textContent = "Ready";
+  paint({}, null);
+}
+
+document.getElementById("play").onclick = play;
+document.getElementById("pause").onclick = stop;
+document.getElementById("next").onclick = () => { stop(); nextStep(); };
+document.getElementById("reset").onclick = reset;
+speedEl.onchange = () => { if (timer !== null) { stop(); play(); } };
+
+document.getElementById("summary").textContent =
+  "Solver: " + DATA.solver + " | status: " + DATA.status + " | steps: " + DATA.steps + " | backtracks: " + DATA.backtracks + " | attempts: " + DATA.attempts + (DATA.llmCalls ? " | LLM calls: " + DATA.llmCalls : "");
+
+reset();
+play();
+</script>
+</body>
+</html>

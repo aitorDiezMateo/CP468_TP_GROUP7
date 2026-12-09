@@ -1,0 +1,62 @@
+{
+ "regions": [
+  "Western Australia",
+  "Northern Territory",
+  "South Australia",
+  "Queensland",
+  "New South Wales",
+  "Victoria",
+  "Tasmania"
+ ],
+ "edges": [
+  [
+   "Western Australia",
+   "Northern Territory"
+  ],
+  [
+   "Western Australia",
+   "South Australia"
+  ],
+  [
+   "Northern Territory",
+   "South Australia"
+  ],
+  [
+   "Northern Territory",
+   "Queensland"
+  ],
+  [
+   "South Australia",
+   "Queensland"
+  ],
+  [
+   "South Australia",
+   "New South Wales"
+  ],
+  [
+   "South Australia",
+   "Victoria"
+  ],
+  [
+   "Queensland",
+   "New South Wales"
+  ],
+  [
+   "New South Wales",
+   "Victoria"
+  ]
+ ],
+ "colors": [
+  "Red",
+  "Green",
+  "Blue"
+ ],
+ "fixed": {
+  "Western Australia": "Red"
+ },
+ "forbidden": {
+  "Tasmania": [
+   "Green"
+  ]
+ }
+}

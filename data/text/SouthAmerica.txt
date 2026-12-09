@@ -1,0 +1,12 @@
+We have a map with 12 regions: Argentina, Bolivia, Brazil, Chile, Colombia, Ecuador, Guyana, Peru, Paraguay, Suriname, Uruguay, Venezuela.
+Argentina shares a border with Bolivia, Brazil, Chile, Paraguay and Uruguay.
+Bolivia shares a border with Brazil, Chile, Peru and Paraguay.
+Brazil shares a border with Colombia, Guyana, Peru, Paraguay, Suriname, Uruguay and Venezuela.
+Chile shares a border with Peru.
+Colombia shares a border with Ecuador, Peru and Venezuela.
+Ecuador shares a border with Peru.
+Guyana shares a border with Suriname and Venezuela.
+Football is very popular in most of these countries, but that does not matter here.
+We want to colour the map using these 4 colours: Red, Green, Blue, Yellow. Regions that share a border must get different colours.
+Brazil cannot be Red.
+Argentina cannot be Blue.

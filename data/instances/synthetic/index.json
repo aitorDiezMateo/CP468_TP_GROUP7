@@ -1,0 +1,15 @@
+[
+  "3DGraph_Cube3Color.json",
+  "3DGraph_Cube4Color.json",
+  "3DGraph_Dodecahedron4Color.json",
+  "3DGraph_Icosahedron4Color.json",
+  "3DGraph_Octahedron4Color.json",
+  "Planar160_4colours.json",
+  "Planar40_4colours.json",
+  "Planar80_4colours.json",
+  "Scheduling_ExamLarge.json",
+  "Scheduling_ExamMedium.json",
+  "Scheduling_ExamSmall.json",
+  "Scheduling_JobShopMedium.json",
+  "Scheduling_JobShopSmall.json"
+]

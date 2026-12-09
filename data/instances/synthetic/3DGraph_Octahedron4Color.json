@@ -1,0 +1,78 @@
+{
+  "type": "3d-graph-coloring",
+  "meta": {
+    "polyhedron": "octahedron",
+    "nColors": 4,
+    "seed": 3003
+  },
+  "regions": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+  ],
+  "edges": [
+    [
+      "F0",
+      "F1"
+    ],
+    [
+      "F0",
+      "F2"
+    ],
+    [
+      "F0",
+      "F4"
+    ],
+    [
+      "F1",
+      "F3"
+    ],
+    [
+      "F1",
+      "F5"
+    ],
+    [
+      "F2",
+      "F3"
+    ],
+    [
+      "F2",
+      "F6"
+    ],
+    [
+      "F3",
+      "F7"
+    ],
+    [
+      "F4",
+      "F5"
+    ],
+    [
+      "F4",
+      "F6"
+    ],
+    [
+      "F5",
+      "F7"
+    ],
+    [
+      "F6",
+      "F7"
+    ]
+  ],
+  "colors": [
+    "Red",
+    "Green",
+    "Blue",
+    "Yellow"
+  ],
+  "seed": 42,
+  "budget": 200,
+  "maxAttempts": 10,
+  "solver": "optimized"
+}

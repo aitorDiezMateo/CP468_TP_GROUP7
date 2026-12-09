@@ -1,0 +1,10 @@
+We have a map with 7 regions: Western Australia, Northern Territory, South Australia, Queensland, New South Wales, Victoria, Tasmania.
+Western Australia shares a border with Northern Territory and South Australia.
+Northern Territory shares a border with South Australia and Queensland.
+South Australia shares a border with Queensland, New South Wales and Victoria.
+Queensland shares a border with New South Wales.
+New South Wales shares a border with Victoria.
+The map was drawn in 1998 and the cartographer was fond of kangaroos.
+We want to colour the map using these 3 colours: Red, Green, Blue. Regions that share a border must get different colours.
+Western Australia must be Red.
+Tasmania cannot be Green.

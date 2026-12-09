@@ -1,0 +1,37 @@
+We have a map with 46 regions: Albania, Andorra, Austria, Belgium, Bulgaria, Bosnia and Herzegovina, Belarus, Switzerland, Akrotiri Sovereign Base Area, Czechia, Germany, Denmark, Spain, Estonia, Finland, France, United Kingdom, Greece, Croatia, Hungary, Ireland, Iceland, Italy, Liechtenstein, Lithuania, Luxembourg, Latvia, Monaco, Moldova, North Macedonia, Malta, Montenegro, Netherlands, Norway, Poland, Portugal, Romania, Russia, San Marino, Republic of Serbia, Slovakia, Slovenia, Sweden, Ukraine, Kosovo, Vatican.
+Albania shares a border with Greece, North Macedonia, Montenegro and Kosovo.
+Andorra shares a border with Spain and France.
+Austria shares a border with Switzerland, Czechia, Germany, Hungary, Italy, Liechtenstein, Slovakia and Slovenia.
+Belgium shares a border with Germany, France, Luxembourg and Netherlands.
+Bulgaria shares a border with Greece, North Macedonia, Romania and Republic of Serbia.
+Bosnia and Herzegovina shares a border with Croatia, Montenegro and Republic of Serbia.
+Belarus shares a border with Lithuania, Latvia, Poland, Russia and Ukraine.
+Switzerland shares a border with Germany, France, Italy and Liechtenstein.
+Czechia shares a border with Germany, Poland and Slovakia.
+Germany shares a border with Denmark, France, Luxembourg, Netherlands and Poland.
+Spain shares a border with France and Portugal.
+Estonia shares a border with Latvia and Russia.
+Finland shares a border with Norway, Russia and Sweden.
+France shares a border with Italy, Luxembourg and Monaco.
+United Kingdom shares a border with Ireland.
+Greece shares a border with North Macedonia.
+Croatia shares a border with Hungary, Montenegro, Republic of Serbia and Slovenia.
+Hungary shares a border with Romania, Republic of Serbia, Slovakia, Slovenia and Ukraine.
+Italy shares a border with San Marino, Slovenia and Vatican.
+Lithuania shares a border with Latvia, Poland and Russia.
+Latvia shares a border with Russia.
+Moldova shares a border with Romania and Ukraine.
+North Macedonia shares a border with Republic of Serbia and Kosovo.
+Montenegro shares a border with Republic of Serbia and Kosovo.
+Norway shares a border with Russia and Sweden.
+Poland shares a border with Russia, Slovakia and Ukraine.
+Romania shares a border with Republic of Serbia and Ukraine.
+Russia shares a border with Ukraine.
+Republic of Serbia shares a border with Kosovo.
+Slovakia shares a border with Ukraine.
+Some of these countries are islands; the number of inhabitants is irrelevant to the colouring.
+We want to colour the map using these 4 colours: Red, Green, Blue, Yellow. Regions that share a border must get different colours.
+France must be Blue.
+Germany must be Red.
+Italy cannot be Green.
+Poland cannot be Yellow.

@@ -1,0 +1,25 @@
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated HTML outputs
+output.html
+*.output.html
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+results/
+submission/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp

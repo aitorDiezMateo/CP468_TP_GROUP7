@@ -1,0 +1,29 @@
+﻿{
+  "name": "cp468-csp-colorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adaptive map-colouring CSP solver built as an n8n workflow, with LLM-aided fallback",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build/build-workflow.js",
+    "build:regions": "node tools/build/build-regions.js",
+    "build:synthetic": "node tools/build/build-synthetic.js",
+    "build:text": "node tools/build/build-text-cases.js",
+    "build:scheduling": "node tools/build/build-scheduling.js",
+    "local": "node tools/bench/local-run.js",
+    "local-server": "node tools/bench/local-server.js",
+    "bench": "node tools/bench/benchmark.js",
+    "bench:relax": "node tools/bench/relax-benchmark.js",
+    "bench:parsing": "node tools/bench/eval-parsing.js",
+    "compare": "node tools/bench/compare.js",
+    "dashboard": "node tools/build/dashboard-server.js",
+    "submission": "node tools/build/build-submission.js",
+    "presentation": "node tools/build/build-presentation.js"
+  },
+  "devDependencies": {
+    "@mdpdf/mdpdf": "^0.1.7"
+  }
+}
+
